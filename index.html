@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mixmax Plans — Feature Comparison (Gen 0)</title>
+<meta name="description" content="Compare features across every Mixmax Gen 0 plan — Free, Starter, SMB, Growth, and Enterprise — side by side.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="https://www.mixmax.com/hubfs/favicon-32x32.png">
+
+<!-- Open Graph / Slack / LinkedIn / Facebook -->
+<!-- ▼▼ AFTER YOU DEPLOY: replace https://YOUR-DOMAIN below with your real public URL (both image + url lines) ▼▼ -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mixmax Plan Comparison — Gen 0 Plans">
+<meta property="og:description" content="Features side-by-side across Free, Starter, SMB, Growth, and Enterprise.">
+<meta property="og:image" content="https://YOUR-DOMAIN/mixmax-gen0-plans-og.png">
+<meta property="og:url" content="https://YOUR-DOMAIN/mixmax-gen0-plans.html">
+<meta property="og:site_name" content="Mixmax">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mixmax Plan Comparison — Gen 0 Plans">
+<meta name="twitter:description" content="Features side-by-side across Free, Starter, SMB, Growth, and Enterprise.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN/mixmax-gen0-plans-og.png">
+
+<style>
+  :root {
+    --free: #2E9BD6;
+    --starter: #34C0B8;
+    --smb: #43C16E;
+    --growth: #B23FD0;
+    --ent: #14143C;
+    --ink: #1d1d2b;
+    --muted: #6b7280;
+    --line: #e8e8ef;
+    --row-alt: #fafafc;
+    --yes: #2E9BD6;
+    --no: #c9ccd6;
+    --bg: #ffffff;
+    --brand: #c53fdf;
+    --brand-navy: #252062;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: #f4f5f9;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Brand bar */
+  .brandbar {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .brandbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brandbar .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+  .brandbar .logo img { height: 34px; display: block; }
+  /* Text fallback wordmark (shown only if the logo image fails to load) */
+  .brandbar .wordmark {
+    font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--brand-navy);
+    display: none; align-items: center; gap: 8px;
+  }
+  .brandbar .wordmark .dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--brand); display: inline-block;
+  }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    transition: transform .08s ease, box-shadow .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(197,63,223,.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 9px 24px rgba(197,63,223,.45); }
+  .cta-row { text-align: center; margin: 0 0 36px; }
+  .cta-row .btn-primary { font-size: 15px; padding: 13px 30px; }
+  .cta-row .hint { display:block; color: var(--muted); font-size: 12.5px; margin-top: 12px; }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header.page {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--brand);
+    background: #f7e8fb;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 34px;
+    margin: 0 0 10px;
+    letter-spacing: -.02em;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 620px;
+    margin: 0 auto 36px;
+    line-height: 1.5;
+  }
+  .table-card {
+    background: var(--bg);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(20,20,60,.08);
+    overflow: hidden;
+  }
+  .scroller { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .plan-head {
+    color: #fff;
+    text-align: center;
+    padding: 18px 10px 16px;
+    vertical-align: top;
+  }
+  .plan-head .name {
+    font-size: 19px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -.01em;
+  }
+  .plan-head .price {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: .95;
+    margin-top: 6px;
+  }
+  .plan-head .price small {
+    display: block;
+    font-weight: 500;
+    opacity: .8;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  th.corner {
+    background: #fff;
+    text-align: left;
+    padding: 16px 20px;
+    vertical-align: middle;
+    min-width: 240px;
+  }
+  th.corner .title {
+    font-size: 18px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--ent);
+    letter-spacing: -.01em;
+  }
+  th.corner .tag {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .h-free { background: var(--free); }
+  .h-starter { background: var(--starter); }
+  .h-smb { background: var(--smb); }
+  .h-growth { background: var(--growth); }
+  .h-ent { background: var(--ent); }
+
+  tr.section td {
+    background: #f0f1f6;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #44485a;
+    padding: 11px 20px;
+  }
+  tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 14px;
+  }
+  tbody td.feat {
+    text-align: left;
+    padding-left: 20px;
+    color: #34384a;
+    font-weight: 500;
+    min-width: 240px;
+  }
+  tbody tr:hover td { background: #f7f9fe; }
+  tbody tr:hover td.section { background: #f0f1f6; }
+  .val-text {
+    font-size: 12.5px;
+    font-style: italic;
+    color: #4b5060;
+    font-weight: 600;
+  }
+  .yes { color: var(--yes); font-size: 17px; font-weight: 800; }
+  .yes.c-free { color: var(--free); }
+  .yes.c-starter { color: var(--starter); }
+  .yes.c-smb { color: var(--smb); }
+  .yes.c-growth { color: var(--growth); }
+  .yes.c-ent { color: var(--ent); }
+  .no { color: var(--no); font-size: 15px; }
+
+  footer.note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 22px;
+    line-height: 1.6;
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 26px; }
+    .wrap { padding: 32px 12px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="brandbar">
+  <div class="brandbar-inner">
+    <a class="logo" href="https://www.mixmax.com">
+      <img src="data:image/png;base64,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" alt="Mixmax">
+      <span class="wordmark">Mixmax<span class="dot"></span></span>
+    </a>
+    <a class="btn btn-primary" href="https://www.mixmax.com/demo">Talk to sales</a>
+  </div>
+</div>
+<div class="wrap">
+  <header class="page">
+    <span class="eyebrow">Gen 0 Plans</span>
+    <h1>Mixmax Plan Comparison</h1>
+    <p class="sub">A side-by-side look at features across every Mixmax plan. Prices shown per user.</p>
+  </header>
+
+
+  <div class="table-card">
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th class="corner">
+              <span class="title">Features<span class="tag">Compare every plan</span></span>
+            </th>
+            <th class="plan-head h-free">
+              <div class="name">Free</div>
+              <div class="price">Always free</div>
+            </th>
+            <th class="plan-head h-starter">
+              <div class="name">Starter</div>
+              <div class="price">$9/mo<small>billed yearly · $12 monthly</small></div>
+            </th>
+            <th class="plan-head h-smb">
+              <div class="name">SMB</div>
+              <div class="price">$24/mo<small>billed yearly · $29 monthly</small></div>
+            </th>
+            <th class="plan-head h-growth">
+              <div class="name">Growth</div>
+              <div class="price">$49/mo<small>billed yearly · $65 monthly</small></div>
+            </th>
+            <th class="plan-head h-ent">
+              <div class="name">Enterprise</div>
+              <div class="price">Contact sales</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="note">
+    Legend: a colored check means the feature is included; a gray dash means it is not.<br>
+    These reflect Mixmax's Gen 0 plans. Pricing and availability subject to change — contact sales for current details.
+  </footer>
+</div>
+
+<script>
+const cols = ["free","starter","smb","growth","ent"];
+// y = included, n = not included, or a string for text values
+const data = [
+  {section: "Pricing"},
+  {feat: "Per user, billed yearly",  vals: ["Always free","$9/month","$24/month","$49/month","Contact sales"]},
+  {feat: "Per user, billed monthly", vals: ["Always free","$12/month","$29/month","$65/month","Contact sales"]},
+
+  {section: "Calendaring & scheduling"},
+  {feat: "Instant meeting scheduling", vals: ["y","y","y","y","y"]},
+  {feat: "Public calendar page",       vals: ["y","y","y","y","n"]},
+  {feat: "Schedule on shared calendars", vals: ["n","n","y","y","y"]},
+  {feat: "Double-booking protections",   vals: ["n","n","y","y","y"]},
+
+  {section: "Email tracking"},
+  {feat: "Open tracking",        vals: ["100 emails/mo","unlimited","unlimited","unlimited","unlimited"]},
+  {feat: "Per-recipient tracking", vals: ["y","y","y","y","y"]},
+  {feat: "Click tracking",       vals: ["n","n","y","y","y"]},
+  {feat: "Download tracking",    vals: ["n","n","y","y","y"]},
+
+  {section: "Sidechat"},
+  {feat: "Chat with email collaborators", vals: ["n","y","y","y","y"]},
+
+  {section: "Sales Engagement"},
+  {feat: "Templates",             vals: ["y","y","y","y","y"]},
+  {feat: "Follow-up reminders",   vals: ["y","y","y","y","y"]},
+  {feat: "Recommended send times", vals: ["y","y","y","y","y"]},
+  {feat: "Send Later",            vals: ["y","y","y","y","y"]},
+  {feat: "Sequences",             vals: ["n","n","y","y","y"]},
+  {feat: "Shared Templates",      vals: ["n","n","y","y","y"]},
+  {feat: "Shared Sequences",      vals: ["n","n","y","y","y"]},
+  {feat: "Mixmax Rules",          vals: ["n","n","n","y","y"]},
+  {feat: "Personalization",       vals: ["n","n","n","y","y"]},
+  {feat: "Recommended send times in sequences", vals: ["n","n","n","y","y"]},
+  {feat: "Email Tasks",           vals: ["n","n","n","n","y"]},
+  {feat: "Advanced Rules",        vals: ["n","n","n","n","y"]},
+
+  {section: "Reporting & Insights"},
+  {feat: "Template and sequence stats",   vals: ["n","n","y","y","y"]},
+  {feat: "Mixmax contact sidebar",        vals: ["n","n","n","y","y"]},
+  {feat: "Basic team performance reports", vals: ["n","n","n","y","y"]},
+  {feat: "Advanced reporting and insights", vals: ["n","n","n","y","y"]},
+
+  {section: "Salesforce Integration"},
+  {feat: "Salesforce tasks dashboard",  vals: ["n","n","n","n","y"]},
+  {feat: "Salesforce tasks in Sequences", vals: ["n","n","n","n","y"]},
+  {feat: "Mixmax Dialer",               vals: ["n","n","n","n","y"]},
+  {feat: "Sidebar with Salesforce data", vals: ["n","n","n","n","y"]},
+  {feat: "Automatic activity logging",  vals: ["n","n","n","n","y"]},
+  {feat: "Sync analytics to Salesforce", vals: ["n","n","n","n","y"]},
+  {feat: "Send emails from Salesforce", vals: ["n","n","n","n","y"]},
+
+  {section: "Integrations"},
+  {feat: "Dropbox, Box, GDrive integration", vals: ["y","y","y","y","y"]},
+  {feat: "Auto BCC to CRMs",     vals: ["n","n","y","y","y"]},
+  {feat: "Pipedrive integration", vals: ["n","n","n","y","y"]},
+  {feat: "Slack integration",    vals: ["n","n","n","y","y"]},
+  {feat: "Greenhouse integration", vals: ["n","n","y","n","y"]},
+
+  {section: "Organization & Teams"},
+  {feat: "Org level admin settings", vals: ["n","n","n","n","y"]},
+  {feat: "Delegated sending",        vals: ["n","n","n","n","y"]},
+
+  {section: "Branding"},
+  {feat: "Remove “Sent with Mixmax” signature", vals: ["n","y","y","y","y"]},
+  {feat: "Custom branded emails & landing pages", vals: ["n","n","n","y","y"]},
+  {feat: "Branded domains",      vals: ["n","n","n","n","y"]},
+
+  {section: "Interactive Email"},
+  {feat: "Link & attachment previews", vals: ["y","y","y","y","y"]},
+  {feat: "Animated GIFs",        vals: ["y","y","y","y","y"]},
+  {feat: "Call-to-action button builder", vals: ["y","y","y","y","y"]},
+  {feat: "Embed PDF slideshows", vals: ["y","y","y","y","y"]},
+  {feat: "Embed SMS widget",     vals: ["y","y","y","y","y"]},
+  {feat: "Embed polls & surveys", vals: ["y","y","y","y","y"]},
+  {feat: "Slash commands",       vals: ["y","y","y","y","y"]},
+  {feat: "Emojis",               vals: ["y","y","y","y","y"]},
+  {feat: "Undo send",            vals: ["y","y","y","y","y"]},
+
+  {section: "Support"},
+  {feat: "Email support",        vals: ["y","y","y","y","y"]},
+  {feat: "Training webinars",    vals: ["y","y","y","y","y"]},
+  {feat: "Live chat support",    vals: ["n","n","n","y","y"]},
+  {feat: "Custom team onboarding", vals: ["n","n","n","w/ annual contract","w/ annual contract"]},
+  {feat: "Dedicated account manager", vals: ["n","n","n","w/ 10+ licenses","w/ 10+ licenses"]},
+];
+
+const tbody = document.getElementById("tbody");
+data.forEach(row => {
+  const tr = document.createElement("tr");
+  if (row.section) {
+    tr.className = "section";
+    const td = document.createElement("td");
+    td.colSpan = 6;
+    td.className = "section";
+    td.textContent = row.section;
+    tr.appendChild(td);
+  } else {
+    const fcell = document.createElement("td");
+    fcell.className = "feat";
+    fcell.textContent = row.feat;
+    tr.appendChild(fcell);
+    row.vals.forEach((v, i) => {
+      const td = document.createElement("td");
+      if (v === "y") {
+        td.innerHTML = '<span class="yes c-' + cols[i] + '">✔</span>';
+      } else if (v === "n") {
+        td.innerHTML = '<span class="no">–</span>';
+      } else {
+        td.innerHTML = '<span class="val-text">' + v + '</span>';
+      }
+      tr.appendChild(td);
+    });
+  }
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>
